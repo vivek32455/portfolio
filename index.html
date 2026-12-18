@@ -1,0 +1,942 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ishu | Personal Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #0b0d18;
+    --card: #141829;
+    --purple: #9b78ff;
+    --blue: #5e9bff;
+    --white: #ffffff;
+    --muted: #a4a9bd;
+}
+img{
+    height:200px;
+    width:200px;
+    border-radius:50%;
+}
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--white);
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.6;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 18px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,13,24,0.92);
+    backdrop-filter: blur(15px);
+    z-index: 100;
+    border-bottom: 1px solid #252940;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--purple);
+}
+
+nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--purple);
+}
+
+.menu-btn {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+section {
+    padding: 100px 9%;
+}
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    padding-top: 130px;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero small {
+    color: var(--purple);
+    font-size: 18px;
+}
+
+.hero h1 {
+    font-size: clamp(45px, 7vw, 75px);
+    line-height: 1.15;
+    margin: 15px 0;
+}
+
+.gradient {
+    background: linear-gradient(90deg, #9b78ff, #5e9bff);
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    margin-bottom: 28px;
+}
+
+.btn {
+    display: inline-block;
+    background: linear-gradient(90deg, #8059ec, #4d8df5);
+    color: white;
+    padding: 13px 27px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 5px;
+    transition: .3s;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 15px;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 25px #8059ec55;
+}
+
+.hero-image {
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    border: 4px solid var(--purple);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg,#26204b,#142b48);
+    box-shadow: 0 0 55px #8059ec55;
+    font-size: 100px;
+    flex-shrink: 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 38px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--purple);
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.about-details {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.detail {
+    background: var(--card);
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #282e48;
+    color: white;
+}
+
+.detail span {
+    color: var(--purple);
+}
+
+.skills-grid, .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap: 22px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #292f49;
+    border-radius: 15px;
+    padding: 27px;
+    transition: .3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--purple);
+    box-shadow: 0 10px 30px #8059ec22;
+}
+
+.card h3 {
+    color: var(--purple);
+    font-size: 21px;
+    margin: 10px 0;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.skill-icon {
+    font-size: 35px;
+}
+
+.project-tag {
+    display: inline-block;
+    background: #292347;
+    color: #c0aaff;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* MINI PROJECTS */
+
+.mini-projects {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 25px;
+}
+
+.demo {
+    margin-top: 18px;
+    background: #0c1020;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.demo input {
+    width: 100%;
+    padding: 12px;
+    margin: 5px 0;
+    background: #1d2338;
+    border: 1px solid #343b58;
+    color: white;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.calc-display {
+    font-size: 23px;
+    text-align: right;
+    min-height: 48px;
+    padding: 10px;
+    background: #080b15;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.calc-grid {
+    display: grid;
+    grid-template-columns: repeat(4,1fr);
+    gap: 6px;
+    margin-top: 10px;
+}
+
+.calc-grid button, .game-grid button {
+    padding: 12px 5px;
+    background: #252b43;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font: inherit;
+}
+
+.calc-grid button:hover, .game-grid button:hover {
+    background: var(--purple);
+}
+
+.quiz-question {
+    color: white;
+    margin-bottom: 12px;
+}
+
+.quiz-options button {
+    display: block;
+    width: 100%;
+    padding: 9px;
+    margin: 6px 0;
+    border: 1px solid #343b58;
+    border-radius: 6px;
+    background: #20263a;
+    color: white;
+    cursor: pointer;
+}
+
+.quiz-options button:hover {
+    background: #8059ec;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 7px;
+    margin: 15px 0;
+}
+
+.game-grid button {
+    height: 65px;
+    font-size: 25px;
+}
+
+.clock {
+    text-align: center;
+    font-size: 33px;
+    color: var(--purple);
+    padding: 20px 0;
+}
+
+.contact-box {
+    max-width: 650px;
+    margin: auto;
+    text-align: center;
+}
+
+.contact-box p {
+    color: var(--muted);
+    margin: 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #080a13;
+    color: var(--muted);
+}
+
+@media(max-width:850px) {
+    nav ul {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: #141829;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px;
+    }
+
+    nav ul.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .hero {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .hero-image {
+        width: 220px;
+        height: 220px;
+        font-size: 75px;
+    }
+}
+
+@media(max-width:500px) {
+    section {
+        padding: 85px 6%;
+    }
+
+    .about-details {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">ISHU.</div>
+
+    <div class="menu-btn" onclick="toggleMenu()">☰</div>
+
+    <ul id="navLinks">
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#skills" onclick="closeMenu()">Skills</a></li>
+        <li><a href="#projects" onclick="closeMenu()">Projects</a></li>
+        <li><a href="#mini" onclick="closeMenu()">Mini Projects</a></li>
+        <li><a href="#contact" onclick="closeMenu()">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <small>Hello, Welcome to My Portfolio</small>
+
+        <h1>Hi, I'm <span class="gradient">Ishu</span></h1>
+
+        <h2>Computer Application Student</h2>
+
+        <p>
+            A passionate learner exploring the world of technology,
+            web development and creativity. I have done bachelors of physical sciences and learning new skills to build
+            meaningful digital experiences.
+        </p>
+
+        <a href="#about" class="btn">Explore More</a>
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+
+    <div class="hero-image"><img src="pic.jpeg"></div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <h2 class="section-title">About <span>Me</span></h2>
+
+    <div class="about-content">
+
+        <p>
+            I am Ishu, a student of the Computer Application
+            course at HIIT, Ambala City. I have learned
+            MS Office, HTML, CSS and JavaScript.
+            Along with my interest in technology, I have
+            done Bsc. I enjoy learning
+            new skills, solving problems and exploring
+            creative ways to develop websites.
+        </p>
+
+        <div class="about-details">
+
+            <div class="detail">
+                <span>🎓 Education</span>
+                <h3>BSC (physical sciences)</h3>
+            </div>
+
+            <div class="detail">
+                <span>💻 Institute</span>
+                <h3>HIIT, Ambala City</h3>
+            </div>
+
+            <div class="detail">
+                <span>📚 Course</span>
+                <h3>Computer Applications</h3>
+            </div>
+
+            <div class="detail">
+                <span>🚀 Interest</span>
+                <h3>Web Development</h3>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <h2 class="section-title">My <span>Skills</span></h2>
+
+    <div class="skills-grid">
+
+        <div class="card">
+            <div class="skill-icon">📄</div>
+            <h3>MS Office</h3>
+            <p>Working with Word, Excel and PowerPoint for documents, data and presentations.</p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🌐</div>
+            <h3>HTML</h3>
+            <p>Creating structured and meaningful web pages using HTML.</p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">🎨</div>
+            <h3>CSS</h3>
+            <p>Designing attractive layouts, responsive pages and modern website interfaces.</p>
+        </div>
+
+        <div class="card">
+            <div class="skill-icon">⚡</div>
+            <h3>JavaScript</h3>
+            <p>Adding interactivity, functionality and dynamic features to websites.</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <h2 class="section-title">My <span>Projects</span></h2>
+
+    <div class="projects-grid">
+
+        <div class="card">
+            <h3>Personal Portfolio</h3>
+            <p>A personal website showcasing my education, skills, projects and achievements.</p>
+            <span class="project-tag">HTML • CSS • JS</span>
+        </div>
+
+        <div class="card">
+            <h3>Calculator</h3>
+            <p>An interactive calculator designed to perform basic mathematical operations.</p>
+            <span class="project-tag">JavaScript</span>
+        </div>
+
+        <div class="card">
+            <h3>Quiz Application</h3>
+            <p>A simple quiz application with multiple-choice questions and instant results.</p>
+            <span class="project-tag">HTML • CSS • JS</span>
+        </div>
+
+        <div class="card">
+            <h3>Tic Tac Toe</h3>
+            <p>A two-player game with interactive gameplay and winning conditions.</p>
+            <span class="project-tag">JavaScript</span>
+        </div>
+
+    </div>
+</section>
+
+<!-- MINI PROJECTS -->
+
+<section id="mini">
+
+    <h2 class="section-title">Interactive <span>Mini Projects</span></h2>
+
+    <div class="mini-projects">
+
+        <!-- CALCULATOR -->
+
+        <div class="card">
+            <h3>01. Calculator</h3>
+            <p>Perform basic mathematical calculations.</p>
+
+            <div class="demo">
+
+                <div class="calc-display" id="display">0</div>
+
+                <div class="calc-grid">
+                    <button onclick="clearCalc()">AC</button>
+                    <button onclick="deleteCalc()">DEL</button>
+                    <button onclick="appendCalc('%')">%</button>
+                    <button onclick="appendCalc('/')">÷</button>
+
+                    <button onclick="appendCalc('7')">7</button>
+                    <button onclick="appendCalc('8')">8</button>
+                    <button onclick="appendCalc('9')">9</button>
+                    <button onclick="appendCalc('*')">×</button>
+
+                    <button onclick="appendCalc('4')">4</button>
+                    <button onclick="appendCalc('5')">5</button>
+                    <button onclick="appendCalc('6')">6</button>
+                    <button onclick="appendCalc('-')">−</button>
+
+                    <button onclick="appendCalc('1')">1</button>
+                    <button onclick="appendCalc('2')">2</button>
+                    <button onclick="appendCalc('3')">3</button>
+                    <button onclick="appendCalc('+')">+</button>
+
+                    <button onclick="appendCalc('0')">0</button>
+                    <button onclick="appendCalc('.')">.</button>
+                    <button onclick="calculate()" style="grid-column:span 2;background:#8059ec">=</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- QUIZ -->
+
+        <div class="card">
+            <h3>02. Quiz App</h3>
+            <p>Test your basic computer knowledge.</p>
+
+            <div class="demo">
+                <h4 class="quiz-question" id="question"></h4>
+
+                <div class="quiz-options" id="options"></div>
+
+                <p id="quizResult"></p>
+
+                <button class="btn" onclick="nextQuestion()">Next Question</button>
+            </div>
+        </div>
+
+        <!-- TIC TAC TOE -->
+
+        <div class="card">
+            <h3>03. Tic Tac Toe</h3>
+            <p>Play a fun game with your friends.</p>
+
+            <div class="demo">
+                <h4 id="gameStatus">Player X's Turn</h4>
+
+                <div class="game-grid" id="gameBoard">
+                    <button onclick="playGame(0)"></button>
+                    <button onclick="playGame(1)"></button>
+                    <button onclick="playGame(2)"></button>
+                    <button onclick="playGame(3)"></button>
+                    <button onclick="playGame(4)"></button>
+                    <button onclick="playGame(5)"></button>
+                    <button onclick="playGame(6)"></button>
+                    <button onclick="playGame(7)"></button>
+                    <button onclick="playGame(8)"></button>
+                </div>
+
+                <button class="btn" onclick="resetGame()">Restart Game</button>
+            </div>
+        </div>
+
+        <!-- DIGITAL CLOCK -->
+
+        <div class="card">
+            <h3>04. Digital Clock</h3>
+            <p>Displays your current local time.</p>
+
+            <div class="demo">
+                <div class="clock" id="clock">00:00:00</div>
+                <p style="text-align:center">Live Digital Clock</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <h2 class="section-title">Contact <span>Me</span></h2>
+
+    <div class="contact-box">
+
+        <h2>Let's Connect!</h2>
+
+        <p>
+            I am always interested in learning, exploring
+            opportunities and connecting with people.
+            Feel free to get in touch.
+        </p>
+
+        <form onsubmit="sendMessage(event)">
+
+            <input id="name" placeholder="Your Name" required>
+            <input id="email" type="email" placeholder="Your Email" required>
+            <input id="subject" placeholder="Subject" required>
+
+            <input id="message" placeholder="Your Message" required>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+
+        <p id="contactStatus"></p>
+
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 Ishu | Designed with ❤️ using HTML, CSS & JavaScript</p>
+</footer>
+
+<script>
+
+// NAVIGATION
+
+function toggleMenu() {
+    document.getElementById("navLinks").classList.toggle("active");
+}
+
+function closeMenu() {
+    document.getElementById("navLinks").classList.remove("active");
+}
+
+
+// CALCULATOR
+
+let expression = "";
+
+function appendCalc(value) {
+    const operators = ["+", "-", "*", "/", "%"];
+
+    if (operators.includes(value) && expression === "") return;
+
+    if (operators.includes(value) &&
+        operators.includes(expression.slice(-1))) {
+        expression = expression.slice(0,-1);
+    }
+
+    expression += value;
+    document.getElementById("display").textContent = expression;
+}
+
+function clearCalc() {
+    expression = "";
+    document.getElementById("display").textContent = "0";
+}
+
+function deleteCalc() {
+    expression = expression.slice(0,-1);
+    document.getElementById("display").textContent = expression || "0";
+}
+
+function calculate() {
+    try {
+        if (!expression || !/^[0-9+\-*/%.() ]+$/.test(expression)) {
+            throw new Error();
+        }
+
+        let result = Function('"use strict";return (' + expression + ')')();
+
+        if (!Number.isFinite(result)) throw new Error();
+
+        expression = String(Number(result.toFixed(8)));
+        document.getElementById("display").textContent = expression;
+
+    } catch {
+        expression = "";
+        document.getElementById("display").textContent = "Error";
+    }
+}
+
+
+// QUIZ APP
+
+const questions = [
+    {
+        q: "What does HTML stand for?",
+        options: ["Hyper Text Markup Language", "High Text Machine Language", "Hyper Tool Multi Language"],
+        answer: 0
+    },
+    {
+        q: "Which language is used for styling websites?",
+        options: ["Python", "CSS", "Java"],
+        answer: 1
+    },
+    {
+        q: "Which language makes websites interactive?",
+        options: ["HTML", "CSS", "JavaScript"],
+        answer: 2
+    },
+    {
+        q: "What does CPU stand for?",
+        options: ["Central Processing Unit", "Computer Personal Unit", "Control Program Utility"],
+        answer: 0
+    }
+];
+
+let questionIndex = 0;
+let score = 0;
+let answered = false;
+
+function loadQuestion() {
+    let q = questions[questionIndex];
+
+    document.getElementById("question").textContent =
+        q.q;
+
+    document.getElementById("quizResult").textContent = "";
+
+    document.getElementById("options").innerHTML =
+        q.options.map((option,index) =>
+            `<button onclick="checkAnswer(${index})">${option}</button>`
+        ).join("");
+
+    answered = false;
+}
+
+function checkAnswer(index) {
+    if (answered) return;
+
+    answered = true;
+
+    if (index === questions[questionIndex].answer) {
+        score++;
+        document.getElementById("quizResult").textContent =
+            "Correct Answer! 🎉";
+    } else {
+        document.getElementById("quizResult").textContent =
+            "Wrong Answer! Try Again.";
+    }
+}
+
+function nextQuestion() {
+    if (!answered) {
+        document.getElementById("quizResult").textContent =
+            "Please select an answer first.";
+        return;
+    }
+
+    questionIndex++;
+
+    if (questionIndex >= questions.length) {
+        document.getElementById("question").textContent =
+            "Quiz Completed!";
+
+        document.getElementById("options").innerHTML = "";
+
+        document.getElementById("quizResult").textContent =
+            `Your Score: ${score}/${questions.length}`;
+
+        score = 0;
+        questionIndex = -1;
+    }
+
+    questionIndex++;
+    if (questionIndex >= 0 && questionIndex < questions.length) {
+        loadQuestion();
+    }
+}
+
+loadQuestion();
+
+
+// TIC TAC TOE
+
+let board = ["","","","","","","","",""];
+let currentPlayer = "X";
+let gameOver = false;
+
+const winningPatterns = [
+    [0,1,2],[3,4,5],[6,7,8],
+    [0,3,6],[1,4,7],[2,5,8],
+    [0,4,8],[2,4,6]
+];
+
+function playGame(index) {
+
+    if (board[index] !== "" || gameOver) return;
+
+    board[index] = currentPlayer;
+
+    document.querySelectorAll("#gameBoard button")[index].textContent =
+        currentPlayer;
+
+    let won = winningPatterns.some(pattern =>
+        pattern.every(i => board[i] === currentPlayer)
+    );
+
+    if (won) {
+        document.getElementById("gameStatus").textContent =
+            "Player " + currentPlayer + " Wins! 🎉";
+
+        gameOver = true;
+        return;
+    }
+
+    if (!board.includes("")) {
+        document.getElementById("gameStatus").textContent =
+            "It's a Draw!";
+        gameOver = true;
+        return;
+    }
+
+    currentPlayer = currentPlayer === "X" ? "O" : "X";
+
+    document.getElementById("gameStatus").textContent =
+        "Player " + currentPlayer + "'s Turn";
+}
+
+function resetGame() {
+
+    board = ["","","","","","","","",""];
+    currentPlayer = "X";
+    gameOver = false;
+
+    document.querySelectorAll("#gameBoard button").forEach(btn => {
+        btn.textContent = "";
+    });
+
+    document.getElementById("gameStatus").textContent =
+        "Player X's Turn";
+}
+
+
+// DIGITAL CLOCK
+
+function updateClock() {
+
+    let now = new Date();
+
+    document.getElementById("clock").textContent =
+        now.toLocaleTimeString("en-IN", {
+            hour12: true
+        });
+}
+
+setInterval(updateClock,1000);
+updateClock();
+
+
+// CONTACT FORM
+
+function sendMessage(event) {
+
+    event.preventDefault();
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("contactStatus").textContent =
+        "Thank you, " + name + "! Your form is ready. Connect an email service to receive messages.";
+
+    event.target.reset();
+}
+
+</script>
+
+</body>
+</html>
